@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KhuongTran Apps</title>
+<meta name="description" content="Simple, lightweight Android apps by KhuongTran. AFK Screen: black screen for games.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#0B0B12; --card:#15151F; --line:#262636; --text:#F2F2F8; --muted:#9A9AB0; --accent:#7C5CFF; --gold:#FFC857; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:24px 20px 48px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .brand { font-weight:700; font-size:18px; }
+  .lang button { background:none; border:1px solid var(--line); color:var(--muted); padding:6px 12px; border-radius:999px; cursor:pointer; font:inherit; font-size:14px; }
+  .lang button.on { border-color:var(--accent); color:var(--text); background:rgba(124,92,255,.15); }
+  .hero { margin:48px 0 32px; }
+  h1 { font-size:32px; line-height:1.2; margin:0 0 12px; }
+  .muted { color:var(--muted); }
+  .app { display:flex; gap:20px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; }
+  .app img { width:96px; height:96px; border-radius:22px; flex:none; }
+  .app h2 { margin:0 0 4px; font-size:22px; }
+  .app ul { margin:12px 0 18px; padding-left:20px; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:10px 18px; border-radius:12px; font-weight:600; }
+  .btn.ghost { background:none; border:1px solid var(--line); color:var(--text); margin-left:8px; }
+  footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+  footer a { color:var(--muted); }
+  [data-lang] { display:none; }
+  body.en [data-lang="en"], body.vi [data-lang="vi"] { display:revert; }
+  @media (max-width:560px) { .app { flex-direction:column; } .btn.ghost { margin:8px 0 0; } }
+</style>
+</head>
+<body class="en">
+<div class="wrap">
+  <header>
+    <div class="brand">KhuongTran Apps</div>
+    <div class="lang">
+      <button id="b-en" onclick="setLang('en')">English</button>
+      <button id="b-vi" onclick="setLang('vi')">Tiếng Việt</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 data-lang="en">Simple, lightweight Android apps</h1>
+    <h1 data-lang="vi">Ứng dụng Android nhẹ, đơn giản, dễ dùng</h1>
+    <p class="muted" data-lang="en">Small tools that do one thing well.</p>
+    <p class="muted" data-lang="vi">Những công cụ nhỏ, làm tốt một việc.</p>
+  </section>
+
+  <section class="app">
+    <img src="icon.png" alt="AFK Screen icon">
+    <div>
+      <h2>AFK Screen</h2>
+      <div class="muted" data-lang="en">Black screen for games — your game keeps running</div>
+      <div class="muted" data-lang="vi">Tắt màn tiết kiệm pin — game vẫn chạy bình thường</div>
+      <ul data-lang="en">
+        <li>Floating bubble: one tap for a black screen over your game</li>
+        <li>Touch lock, unlock with 3 taps or your own pattern</li>
+        <li>Auto-unlock timer, battery, heat and full-charge alerts</li>
+        <li>AFK time stats · English &amp; Vietnamese</li>
+      </ul>
+      <ul data-lang="vi">
+        <li>Bong bóng nổi: chạm 1 lần là màn hình đen phủ lên game</li>
+        <li>Khoá cảm ứng, mở bằng chạm 3 lần hoặc hình vẽ riêng</li>
+        <li>Hẹn giờ tự mở, cảnh báo pin yếu, máy nóng, sạc đầy</li>
+        <li>Thống kê thời gian treo · Tiếng Việt &amp; English</li>
+      </ul>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.afkscreen.app">
+        <span data-lang="en">Get it on Google Play</span><span data-lang="vi">Tải trên Google Play</span>
+      </a>
+      <a class="btn ghost" href="privacy.html">
+        <span data-lang="en">Privacy policy</span><span data-lang="vi">Chính sách quyền riêng tư</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 KhuongTran ·
+    <a href="privacy.html"><span data-lang="en">Privacy</span><span data-lang="vi">Quyền riêng tư</span></a> ·
+    <span data-lang="en">Contact:</span><span data-lang="vi">Liên hệ:</span> [YOUR EMAIL]
+  </footer>
+</div>
+<script>
+  function setLang(l) {
+    document.body.className = l;
+    document.documentElement.lang = l;
+    document.getElementById('b-en').classList.toggle('on', l === 'en');
+    document.getElementById('b-vi').classList.toggle('on', l === 'vi');
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || '').toLowerCase().indexOf('vi') === 0 ? 'vi' : 'en'));
+</script>
+</body>
+</html>
